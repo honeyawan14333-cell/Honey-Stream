@@ -1,5 +1,5 @@
-# 1. index.html ko clean HTML se replace karein
-@"
+rm -f index.html
+cat << 'EOF' > index.html
 <!doctype html>
 <html lang="en">
   <head>
@@ -12,33 +12,4 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
-"@ | Set-Content -Path "index.html" -Encoding UTF8
-
-# 2. src folder banayein aur React code src/main.jsx mein daalein
-New-Item -ItemType Directory -Force -Path "src" | Out-Null
-@"
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-
-function App() {
-  return (
-    <div style={{
-      background: '#081426',
-      color: 'white',
-      minHeight: '100vh',
-      padding: '30px',
-      fontFamily: 'Arial'
-    }}>
-      <h1>HONEY STREAM</h1>
-      <h2>Control Center</h2>
-      <p>Welcome to Honey Stream Admin Panel</p>
-      <p>Dashboard is loading successfully.</p>
-    </div>
-  );
-}
-
-createRoot(document.getElementById('root')).render(<App />);
-"@ | Set-Content -Path "src/main.jsx" -Encoding UTF8
-
-# 3. Local build test karein
-npm run build
+EOF
