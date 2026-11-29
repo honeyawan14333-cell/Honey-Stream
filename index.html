@@ -1,1 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#081426"/><title>HONEY STREAM — Control Center</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+
+function App() {
+  return (
+    <div style={{
+      background: '#081426',
+      color: 'white',
+      minHeight: '100vh',
+      padding: '30px',
+      fontFamily: 'Arial'
+    }}>
+      <h1>HONEY STREAM</h1>
+      <h2>Control Center</h2>
+      <p>Welcome to Honey Stream Admin Panel</p>
+      <p>Dashboard is loading successfully.</p>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
